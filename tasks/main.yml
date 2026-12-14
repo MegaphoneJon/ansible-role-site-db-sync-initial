@@ -189,6 +189,8 @@
 - name: Turn off Nagios cron check on dev/test sites
   command: "drush --root={{ webroot }} -y vset nagios_func_cron 0"
   when: cms == 'Drupal' and env != 'Live'
+  # This loads Drupal, so never as root.
+  become_user: "{{ run_as_user }}"
 
 - name: Fix wp-load setting
   command: wp eval '$c=[civi_wp()->admin, "add_wpload_setting"]; if (is_callable($c)) $c();' --path={{ webroot }}
